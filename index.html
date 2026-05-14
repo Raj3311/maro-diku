@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sorry Janudi 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    min-height:100vh;
+    font-family:'Dancing Script', cursive;
+    background:linear-gradient(135deg,#ff4da6,#ff99cc,#ffc0cb);
+    overflow:hidden;
+    color:white;
+}
+
+/* CENTER BOX */
+.container{
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+    box-sizing:border-box;
+}
+
+/* LONG MESSAGE */
+#mainText{
+    font-size:26px;
+    line-height:1.6;
+    max-width:95%;
+    text-shadow:0 0 10px white;
+}
+
+/* BUTTON */
+button{
+    padding:18px 35px;
+    font-size:22px;
+    border:none;
+    border-radius:35px;
+    background:white;
+    color:#ff1493;
+    cursor:pointer;
+    margin-top:25px;
+    box-shadow:0 0 15px white;
+}
+
+/* RAIN TEXT */
+.fallText{
+    position:fixed;
+    top:-50px;
+    font-size:24px;
+    font-weight:bold;
+    color:red;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    0%{transform:translateY(0);opacity:1;}
+    100%{transform:translateY(110vh);opacity:0;}
+}
+
+/* HEART POP */
+.heart{
+    position:fixed;
+    font-size:28px;
+    color:red;
+    animation:boom 1.5s ease-out forwards;
+}
+
+@keyframes boom{
+    0%{transform:scale(0);opacity:1;}
+    100%{transform:scale(3);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="mainText">
+💔 I am really very very sorry my love 💔<br><br>
+
+I know I hurt you 😔<br>
+I never wanted to do that 💔<br>
+You are my life ❤️<br>
+Without you I am nothing 😢<br>
+Please forgive me 🙏<br>
+I love you so much Janudi 💖
+</div>
+
+<button onclick="rainEffect()">Click Here ❤️</button>
+
+</div>
+
+<script>
+
+let msgs = [
+"❤️ LOVE YOU JANUDI ❤️",
+"💔 SORRY MY LOVE 💔",
+"❤️ I MISS YOU ❤️",
+"🙏 PLEASE FORGIVE ME 🙏",
+"💞 YOU ARE MY LIFE 💞"
+];
+
+function rainEffect(){
+
+    // RAIN (PERFECT)
+    for(let i=0;i<60;i++){
+        let d = document.createElement("div");
+        d.className = "fallText";
+        d.innerHTML = msgs[Math.floor(Math.random()*msgs.length)];
+        d.style.left = Math.random()*100 + "vw";
+        d.style.animationDuration = (2 + Math.random()*3) + "s";
+        document.body.appendChild(d);
+
+        setTimeout(()=>d.remove(),5000);
+    }
+
+    // HEART POP
+    for(let i=0;i<40;i++){
+        let h = document.createElement("div");
+        h.className = "heart";
+        h.innerHTML = "❤️";
+        h.style.left = Math.random()*100 + "vw";
+        h.style.top = Math.random()*100 + "vh";
+        document.body.appendChild(h);
+
+        setTimeout(()=>h.remove(),1500);
+    }
+}
+
+</script>
+
+</body>
+</html>
